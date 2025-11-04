@@ -10,7 +10,7 @@ builder.Services.AddDbContext<DemoAppContext>(o =>
 });
 
 // Add services to the container.
-builder.Services.AddSingleton<IPersonService, PersonService>();
+builder.Services.AddScoped<IPersonService, PersonService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

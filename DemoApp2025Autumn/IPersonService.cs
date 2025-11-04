@@ -2,10 +2,10 @@
 {
     public interface IPersonService
     {
-        Person GetPersonById(string id);
-        List<Person> GetPeople();
-        void AddPerson(Person person);
-        void UpdatePerson(Person person);
-        void DeletePerson(string id);
+        Task<Person> GetPersonById(string id);
+        Task<List<Person>> GetPeople();
+        Task AddPerson(Person person);
+        Task UpdatePerson(Person person);
+        Task DeletePerson(string id);
     }
 }

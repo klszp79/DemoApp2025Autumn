@@ -1,49 +1,62 @@
 ﻿
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
 
 namespace DemoApp2025Autumn.App
 {
     public class PersonService : IPersonService
     {
-        private readonly List<Person> _people = new List<Person>();
         private readonly ILogger<PersonService> _logger;
-        public PersonService(ILogger<PersonService> logger) 
+        private readonly DemoAppContext _dbContext;
+
+        public PersonService(ILogger<PersonService> logger, DemoAppContext dbContext) 
         {
-            _people = [];
             _logger = logger;
+            _dbContext = dbContext;
         }
-        public void AddPerson(Person person)
+        public async Task AddPerson(Person person)
         {
-            if (person is not null)
+            if (person is null)
             {
-                _people.Add(person);
+                return;
             }
+
+            await _dbContext.People.AddAsync(person);
+            await _dbContext.SaveChangesAsync();
 
             _logger.LogInformation("Person added: {@Person}", person);
         }
 
-        public void DeletePerson(string id)
+        public async Task DeletePerson(string id)
         {
-            _people.RemoveAll(x => x.Id == id);
+            var person = await _dbContext.People.FindAsync(id);
+
+            if (person is null)
+            {
+                return;
+            }
+
+            _dbContext.People.Remove(person);
+            await _dbContext.SaveChangesAsync();
 
             _logger.LogInformation("Person deleted");
         }
 
-        public List<Person> GetPeople()
+        public async Task<List<Person>> GetPeople()
         {
-            return _people;
+            return await _dbContext.People.ToListAsync();
         }
 
-        public Person GetPersonById(string id)
+        public async Task<Person> GetPersonById(string id)
         {
-            var person = _people.Find(p => p.Id == id);
+            var person = await _dbContext.People.FindAsync(id);
 
             return person;
         }
 
-        public void UpdatePerson(Person person)
+        public async Task UpdatePerson(Person person)
         {
-            var oldPerson = GetPersonById(person.Id);
+            var oldPerson = await GetPersonById(person.Id);
 
             if (oldPerson is not null)
             {
@@ -51,6 +64,9 @@ namespace DemoApp2025Autumn.App
                 oldPerson.EmailAddress = person.EmailAddress;
                 oldPerson.Birthday = person.Birthday;
             }
+
+            _dbContext.People.Update(oldPerson);
+            await _dbContext.SaveChangesAsync();
 
             _logger.LogInformation("Person updated");
         }

@@ -14,16 +14,16 @@ namespace DemoApp2025Autumn.App.Controllers
         }
 
         [HttpGet]
-        public ActionResult<List<Person>> GetAll()
+        public async Task<ActionResult<List<Person>>> GetAll()
         {
-            var people = _personService.GetPeople();
+            var people = await _personService.GetPeople();
             return Ok(people);
         }
 
         [HttpGet("{id}")]
-        public ActionResult<Person> Get(string id)
+        public async Task<ActionResult<Person>> Get(string id)
         {
-            var person = _personService.GetPersonById(id);
+            var person = await _personService.GetPersonById(id);
 
             if (person is null)
             {
@@ -34,51 +34,51 @@ namespace DemoApp2025Autumn.App.Controllers
         }
 
         [HttpPost]
-        public IActionResult Post([FromBody] Person person)
+        public async Task<IActionResult> Post([FromBody] Person person)
         {
-            var existingPerson = _personService.GetPersonById(person.Id);
+            var existingPerson = await _personService.GetPersonById(person.Id);
 
             if (existingPerson is not null)
             {
                 return Conflict();
             }
 
-            _personService.AddPerson(person);
+            await _personService.AddPerson(person);
 
             return Ok();
         }
 
         [HttpPut("{id}")]
-        public IActionResult Update(string id, [FromBody] Person person)
+        public async Task<IActionResult> Update(string id, [FromBody] Person person)
         {
             if (id != person.Id)
             {
                 return BadRequest();
             }
 
-            var oldPerson = _personService.GetPersonById(id);
+            var oldPerson = await _personService.GetPersonById(id);
 
             if (oldPerson is null)
             {
                 return NotFound();
             }
 
-            _personService.UpdatePerson(person);
+            await _personService.UpdatePerson(person);
 
             return Ok();
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(string id)
+        public async Task<IActionResult> Delete(string id)
         {
-            var existingPerson = _personService.GetPersonById(id);
+            var existingPerson = await _personService.GetPersonById(id);
 
             if (existingPerson is null)
             {
                 return NotFound();
             }
 
-            _personService.DeletePerson(id);
+            await _personService.DeletePerson(id);
 
             return Ok();
         }

@@ -1,7 +1,13 @@
 using DemoApp2025Autumn.App;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<DemoAppContext>(o =>
+{
+    o.UseSqlite(builder.Configuration.GetConnectionString("SQLite"));
+});
 
 // Add services to the container.
 builder.Services.AddSingleton<IPersonService, PersonService>();

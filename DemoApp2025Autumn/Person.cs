@@ -5,7 +5,6 @@ namespace DemoApp2025Autumn.App
 {
     public class Person
     {
-        [Required]
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public string Id { get; set; }

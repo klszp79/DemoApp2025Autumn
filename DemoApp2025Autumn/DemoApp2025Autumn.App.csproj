@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
-    <Nullable>enable</Nullable>
+    <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 	<RootNamespace>DemoApp2025Autumn.App</RootNamespace>
       <AssemblyName>DemoApp2025Autumn.Appl</AssemblyName>

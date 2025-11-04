@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 	<RootNamespace>DemoApp2025Autumn.App</RootNamespace>
+      <AssemblyName>DemoApp2025Autumn.Appl</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>

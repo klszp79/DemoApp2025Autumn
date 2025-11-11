@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36518.9 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DemoApp2025Autumn.App", "DemoApp2025Autumn\DemoApp2025Autumn.App.csproj", "{5E03790E-BF0D-4923-AB81-1942F9283A0F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DemoApp2025Autumn.UI", "DemoApp2025Autumn.UI\DemoApp2025Autumn.UI.csproj", "{ABA6172C-EF15-4F26-8C7F-28D10DDB219B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{5E03790E-BF0D-4923-AB81-1942F9283A0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5E03790E-BF0D-4923-AB81-1942F9283A0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5E03790E-BF0D-4923-AB81-1942F9283A0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ABA6172C-EF15-4F26-8C7F-28D10DDB219B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABA6172C-EF15-4F26-8C7F-28D10DDB219B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABA6172C-EF15-4F26-8C7F-28D10DDB219B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABA6172C-EF15-4F26-8C7F-28D10DDB219B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

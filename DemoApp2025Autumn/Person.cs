@@ -17,5 +17,7 @@ namespace DemoApp2025Autumn.App
         
         [Range(typeof(DateOnly), "1990-01-01","2000-12-31")]
         public DateOnly Birthday { get; set; }
+        
+        public virtual List<Item> Items { get; set; }
     }
 }

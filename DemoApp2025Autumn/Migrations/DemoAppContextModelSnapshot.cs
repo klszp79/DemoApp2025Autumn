@@ -17,6 +17,29 @@ namespace DemoApp2025Autumn.App.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.10");
 
+            modelBuilder.Entity("DemoApp2025Autumn.App.Item", b =>
+                {
+                    b.Property<string>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PersonId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonId");
+
+                    b.ToTable("Items");
+                });
+
             modelBuilder.Entity("DemoApp2025Autumn.App.Person", b =>
                 {
                     b.Property<string>("Id")
@@ -27,7 +50,6 @@ namespace DemoApp2025Autumn.App.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("EmailAddress")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
@@ -38,6 +60,18 @@ namespace DemoApp2025Autumn.App.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("People");
+                });
+
+            modelBuilder.Entity("DemoApp2025Autumn.App.Item", b =>
+                {
+                    b.HasOne("DemoApp2025Autumn.App.Person", null)
+                        .WithMany("Items")
+                        .HasForeignKey("PersonId");
+                });
+
+            modelBuilder.Entity("DemoApp2025Autumn.App.Person", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }

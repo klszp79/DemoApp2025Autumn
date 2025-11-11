@@ -36,6 +36,7 @@ namespace DemoApp2025Autumn.App
                 return;
             }
 
+            _dbContext.Items.RemoveRange(person.Items);
             _dbContext.People.Remove(person);
             await _dbContext.SaveChangesAsync();
 
@@ -63,6 +64,7 @@ namespace DemoApp2025Autumn.App
                 oldPerson.Name = person.Name;
                 oldPerson.EmailAddress = person.EmailAddress;
                 oldPerson.Birthday = person.Birthday;
+                oldPerson.Items = person.Items;
             }
 
             _dbContext.People.Update(oldPerson);

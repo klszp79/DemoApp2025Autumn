@@ -10,4 +10,6 @@ public class DemoAppContext : DbContext
     }
     
     public DbSet<Person> People { get; set; }
+    
+    public DbSet<Item> Items { get; set; }
 }

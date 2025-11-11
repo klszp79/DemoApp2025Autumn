@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<DemoAppContext>(o =>
 {
     o.UseSqlite(builder.Configuration.GetConnectionString("SQLite"));
+    o.UseLazyLoadingProxies();
 });
 
 // Add services to the container.

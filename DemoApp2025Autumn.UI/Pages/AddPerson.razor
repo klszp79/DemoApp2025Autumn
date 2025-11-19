@@ -1,0 +1,21 @@
+@page "/person/add"
+@inject IPersonService PersonService
+@inject NavigationManager NavigationManager
+@using DemoApp2025Autumn.Shared
+@using DemoApp2025Autumn.UI.Components
+@using DemoApp2025Autumn.UI.Services
+
+<h3>Add Person</h3>
+
+<PersonForm Person="_person" OnValidSubmit="AddAsync" ButtonText="Add" />
+
+@code {
+
+    private Person _person = new();
+
+    private async Task AddAsync()
+    {
+        await PersonService.AddPersonAsync(_person);
+        NavigationManager.NavigateTo("/person");
+    }
+}

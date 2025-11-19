@@ -1,0 +1,13 @@
+<div class="alert alert-@Type" role="alert">
+    @ChildContent
+</div>
+
+@code {
+    
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public string Type { get; set; }
+
+}

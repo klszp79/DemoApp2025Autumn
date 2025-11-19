@@ -1,4 +1,5 @@
 ﻿
+using DemoApp2025Autumn.Shared;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 

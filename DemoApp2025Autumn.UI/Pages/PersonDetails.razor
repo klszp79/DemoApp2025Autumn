@@ -1,0 +1,45 @@
+@page "/person/{id}"
+@inject IPersonService PersonService
+@inject NavigationManager NavigationManager
+@using DemoApp2025Autumn.Shared
+@using DemoApp2025Autumn.UI.Services
+@using DemoApp2025Autumn.UI.Components
+
+<h3>PersonDetails</h3>
+
+@if (_person is not null)
+{
+    <PersonForm Person="_person" OnValidSubmit="UpdateAsync" ButtonText="Update" />
+    
+    <button class="btn btn-danger" @onclick="DeleteAsync">Delete</button>
+}
+else
+{
+    <p>Loading...</p>
+}
+
+@code {
+
+    private Person _person;
+
+    [Parameter]
+    public string Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _person = await PersonService.GetPersonByIdAsync(Id);
+    }
+
+    private async Task DeleteAsync()
+    {
+        await PersonService.DeleteAsync(Id);
+        NavigationManager.NavigateTo("/person");
+    }
+
+    private async Task UpdateAsync()
+    {
+        await PersonService.UpdateAsync(Id, _person);
+        NavigationManager.NavigateTo("/person");
+    }
+
+}

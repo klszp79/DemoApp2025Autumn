@@ -1,4 +1,6 @@
-﻿namespace DemoApp2025Autumn.App
+﻿using DemoApp2025Autumn.Shared;
+
+namespace DemoApp2025Autumn.App
 {
     public interface IPersonService
     {

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace DemoApp2025Autumn.App
+namespace DemoApp2025Autumn.Shared
 {
     public class Person
     {

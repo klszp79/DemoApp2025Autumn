@@ -1,0 +1,48 @@
+@page "/person"
+@inject IPersonService PersonService
+@using DemoApp2025Autumn.Shared
+@using DemoApp2025Autumn.UI.Services
+
+<h3>PeopleList</h3>
+
+<a class="btn btn-primary" href="/person/add">Add person</a>
+
+@if (_people is not null)
+{
+    <table class="table table-hover table-bordered">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+            @foreach (var person in _people)
+            {
+                <tr>
+                    <td>@person.Name</td>
+                    <td>@person.EmailAddress</td>
+                    <td>
+                        <a href="/person/@person.Id">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Loading...</p>
+}
+
+@code {
+
+    private List<Person> _people;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _people = await PersonService.GetAllAsync();
+    }
+
+}

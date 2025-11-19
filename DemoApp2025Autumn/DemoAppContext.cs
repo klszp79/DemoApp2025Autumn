@@ -1,3 +1,4 @@
+using DemoApp2025Autumn.Shared;
 using Microsoft.EntityFrameworkCore;
 
 namespace DemoApp2025Autumn.App;

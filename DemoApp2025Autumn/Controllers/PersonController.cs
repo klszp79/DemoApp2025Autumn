@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using DemoApp2025Autumn.Shared;
+using Microsoft.AspNetCore.Mvc;
 
 namespace DemoApp2025Autumn.App.Controllers
 {
